@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Observações: ${data.get("notes") || "Nenhuma"}`
     ].join("\n");
     // Substituir pelo WhatsApp comercial oficial da agência (somente números, com DDI e DDD).
-    const whatsappNumber = "";
+    const whatsappNumber = "5598984085991";
     const feedback = document.getElementById("form-feedback");
     if (!whatsappNumber) {
       feedback.textContent = "O número comercial do WhatsApp ainda precisa ser configurado no arquivo js/checkout.js. Nenhum dado foi enviado.";
