@@ -110,3 +110,7 @@ body{background:#fff;color:#171717;font-family:var(--sans);-webkit-font-smoothin
 .legal-note{font-size:13px;padding:12px 16px;border-left:3px solid var(--gold);background:#f5f5f3}
 .steps-grid article{position:relative}
 @media(max-width:560px){.footer-legal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.footer-legal a{padding:0}.footer-legal a+a{border-left:0}}
+.back-bar{padding-block:10px;background:#fff;border-bottom:1px solid #eee}
+.back-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600}
+.back-button svg{width:18px;height:18px}
+.back-button:hover{color:#a77d18}

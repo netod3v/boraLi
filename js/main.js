@@ -101,3 +101,11 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", request);
   paint();
 });
+
+/* Botão voltar: retorna à página anterior do site; se a pessoa chegou direto, segue o link */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector(".back-button")?.addEventListener("click", event => {
+    const fromSite = location.protocol === "file:" || document.referrer.startsWith(location.origin + "/");
+    if (fromSite && history.length > 1) { event.preventDefault(); history.back(); }
+  });
+});
