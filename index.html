@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubra novos destinos e viva experiências especiais com a Bora Li Viagens.">
+  <title>Bora Li Viagens | Sua próxima viagem começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script><script src="js/packages.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bora Li Viagens - início"><img src="assets/logo/logo-borali-header.png" alt="Bora Li Viagens"></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+    <nav class="main-nav">
+      <a href="#inicio">Início</a><a href="pages/destinos.html">Destinos</a>
+      <a href="#sobre">Quem somos</a><a href="#como-funciona">Como funciona</a>
+      <a class="nav-cta" href="pages/contratacao.html">Planejar viagem</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        <span class="eyebrow light">O mundo espera por você</span>
+        <h1>Mais que uma viagem.<br><em>Uma história para viver.</em></h1>
+        <p>Encontre novos destinos, conheça pessoas e transforme seus planos em experiências inesquecíveis.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="pages/destinos.html">Explorar destinos <span><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+          <a class="text-link light" href="#sobre">Conheça a Bora Li</a>
+        </div>
+      </div>
+      <div class="hero-note"><span><i data-lucide="sparkles" aria-hidden="true"></i></span> Sua próxima experiência começa aqui</div>
+    </section>
+
+    <section class="intro-section section-space container" id="sobre">
+      <div class="section-kicker">01 / SOBRE A BORA LI</div>
+      <div class="intro-grid">
+        <h2>Viajar é descobrir<br><em>novas possibilidades.</em></h2>
+        <div><p class="lead">A Bora Li Viagens nasceu para aproximar pessoas de lugares e experiências especiais.</p>
+          <p>Queremos ajudar você a planejar sua próxima aventura com praticidade, atenção e cuidado em cada detalhe. Em breve, você encontrará por aqui mais informações sobre nossa história e nosso jeito de viajar.</p>
+          <a class="arrow-link" href="https://www.instagram.com/boraliviagens.slz/" target="_blank" rel="noopener">Acompanhe no Instagram <span><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section section-space">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-kicker">02 / INSPIRAÇÃO</div><h2>Seu próximo destino<br><em>pode estar aqui.</em></h2></div>
+          <a class="arrow-link" href="pages/destinos.html">Ver todos os destinos <span><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+        </div>
+        <div class="destination-grid carousel" id="featured-destinations" tabindex="0" role="region" aria-label="Destinos em destaque">
+          <article class="destination-card destination-large">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Paisagem natural de destino de viagem">
+            <div class="destination-overlay"><span>DESTINO EM DESTAQUE</span><h3>Lençóis Maranhenses</h3><p>Uma experiência para descobrir.</p><a href="pages/pacote.html?id=lencois" aria-label="Conhecer pacote Lençóis Maranhenses">Conhecer experiência <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=85" alt="Praia tropical">
+            <div class="destination-overlay"><span>EXEMPLO DE DESTINO</span><h3>Sol & mar</h3><p>Novos lugares, novas memórias.</p><a href="pages/destinos.html">Explorar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Montanhas e lago">
+            <div class="destination-overlay"><span>EXEMPLO DE DESTINO</span><h3>Natureza & aventura</h3><p>Respire novos ares.</p><a href="pages/destinos.html">Explorar <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-dir="-1" aria-label="Destino anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+          <button type="button" class="carousel-btn" data-dir="1" aria-label="Próximo destino"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <p class="placeholder-note">Imagens e destinos ilustrativos. Programações, disponibilidade e valores serão confirmados pela agência.</p>
+      </div>
+    </section>
+
+    <section class="why-section section-space container">
+      <div class="section-kicker">03 / NOSSO JEITO DE VIAJAR</div>
+      <div class="section-heading"><h2>Planejar pode ser<br><em>leve e simples.</em></h2><p>Da primeira ideia até os detalhes da viagem, queremos que você tenha clareza para escolher a experiência que combina com você.</p></div>
+      <div class="benefit-grid">
+        <article><span>01</span><h3>Escolha com calma</h3><p>Conheça os destinos, consulte os detalhes e encontre uma opção que faça sentido para seus planos.</p></article>
+        <article><span>02</span><h3>Atendimento próximo</h3><p>Tire dúvidas e receba orientação da equipe antes de confirmar sua solicitação.</p></article>
+        <article><span>03</span><h3>Mais tranquilidade</h3><p>Tenha as informações importantes da sua experiência organizadas em um só lugar.</p></article>
+      </div>
+    </section>
+
+    <section class="steps-section section-space" id="como-funciona">
+      <div class="container">
+        <div class="section-kicker light">04 / COMO FUNCIONA</div>
+        <div class="section-heading"><h2>Três passos para<br><em>tirar a viagem do papel.</em></h2><p>Um processo simples para demonstrar seu interesse e receber as orientações de contratação.</p></div>
+        <div class="steps-grid">
+          <article><span>1</span><h3>Escolha sua experiência</h3><p>Explore os destinos e selecione o pacote que despertou sua vontade de viajar.</p></article>
+          <article><span>2</span><h3>Informe seus dados</h3><p>Preencha seus dados e envie uma solicitação para a equipe confirmar disponibilidade e condições.</p></article>
+          <article><span>3</span><h3>Confirme com segurança</h3><p>Após receber as instruções, realize o pagamento pelo meio informado e envie o comprovante para conferência.</p></article>
+        </div>
+        <a class="button button-light" href="pages/contratacao.html">Tenho interesse em viajar <span><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+      </div>
+    </section>
+
+    <section class="cta-section section-space container">
+      <div><div class="section-kicker">VAMOS COMEÇAR?</div><h2>Tem um destino<br>em mente?</h2><p>Fale com a Bora Li e comece a planejar sua próxima experiência.</p></div>
+      <a class="button button-dark" href="https://www.instagram.com/boraliviagens.slz/" target="_blank" rel="noopener">Fale com a gente <span><i data-lucide="arrow-up-right" aria-hidden="true"></i></span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a href="index.html"><img class="footer-logo" src="assets/logo/logo-borali-footer-crop.png" width="440" height="335" alt="Bora Li Viagens"></a>
+        <p>Novos destinos. Novas histórias.</p>
+      </div>
+      <nav class="footer-col" aria-label="Navegação do rodapé">
+        <h2>Navegue</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#sobre">Quem somos</a></li>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="pages/contratacao.html">Planejar viagem</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Destinos">
+        <h2>Destinos</h2>
+        <ul>
+          <li><a href="pages/pacote.html?id=lencois">Lençóis Maranhenses</a></li>
+          <li><a href="pages/pacote.html?id=praias">Sol &amp; Mar</a></li>
+          <li><a href="pages/pacote.html?id=natureza">Natureza &amp; Aventura</a></li>
+          <li><a href="pages/destinos.html">Ver todos</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Redes sociais</h2>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/boraliviagens.slz/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span>@boraliviagens.slz</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="container footer-legal" aria-label="Informações legais"><a href="pages/privacidade.html">Política de Privacidade</a><a href="pages/termos.html">Termos de Uso</a><a href="pages/cookies.html">Política de Cookies</a><a href="pages/contato.html">Contato</a></nav>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Bora Li Viagens.</span><span>Informações sujeitas à confirmação da agência.</span></div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+</body>
+</html>

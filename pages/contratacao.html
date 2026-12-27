@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Solicitar viagem | Bora Li Viagens</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/checkout.css"><script src="https://unpkg.com/lucide@latest"></script><script src="../js/packages.js" defer></script><script src="../js/main.js" defer></script><script src="../js/checkout.js" defer></script></head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html" aria-label="Bora Li Viagens - início"><img src="../assets/logo/logo-borali-header.png" alt="Bora Li Viagens"></a><a class="back-link" href="destinos.html"><i data-lucide="arrow-left" aria-hidden="true"></i> Voltar aos destinos</a></header>
+<main><section class="page-hero compact"><div class="container"><div class="section-kicker light">SUA PRÓXIMA VIAGEM COMEÇA AQUI</div><h1>Vamos planejar<br><em>essa experiência?</em></h1><p>Preencha os dados para enviar uma solicitação à equipe Bora Li.</p></div></section>
+<section class="checkout-wrap container section-space">
+  <div class="checkout-progress"><div class="progress-step active"><b>1</b><span>Seus dados</span></div><i></i><div class="progress-step"><b>2</b><span>Pagamento</span></div><i></i><div class="progress-step"><b>3</b><span>Comprovante</span></div></div>
+  <form id="booking-form" class="checkout-card">
+    <div class="form-step active" data-step="1"><div class="section-kicker">ETAPA 01</div><h2>Conte um pouco<br><em>sobre você.</em></h2><p>Esses dados serão usados somente para dar continuidade ao seu atendimento.</p>
+      <label>Nome completo<input name="name" autocomplete="name" required placeholder="Seu nome completo"></label>
+      <div class="form-row"><label>WhatsApp<input name="phone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></label><label>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@email.com"></label></div>
+      <label>Experiência desejada<select name="package" id="package-select" required><option value="">Selecione um destino/pacote</option></select></label>
+      <div class="form-row"><label>Quantidade de viajantes<input name="travelers" type="number" min="1" max="20" value="1" required></label><label>Período de interesse<input name="period" placeholder="Ex.: julho de 2027"></label></div>
+      <label>Informações adicionais<textarea name="notes" rows="3" placeholder="Conte algo que devemos saber (opcional)"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>Autorizo o contato da Bora Li Viagens para tratar desta solicitação. Li e concordo com o uso dos dados para este atendimento.</span></label>
+      <button class="button button-dark full" type="submit">Continuar <span><i data-lucide="arrow-right" aria-hidden="true"></i></span></button>
+    </div>
+    <div class="form-step" data-step="2"><div class="section-kicker">ETAPA 02</div><h2>Orientações de<br><em>pagamento.</em></h2><div class="notice"><strong>Atenção:</strong> esta é uma demonstração. Os dados bancários, valores e chave PIX serão inseridos após confirmação da agência. Não realize pagamentos usando esta página de exemplo.</div><div class="payment-placeholder"><span>PIX</span><h3>Pagamento após confirmação</h3><p>A equipe confirmará disponibilidade, valor final, dados do recebedor e instruções de pagamento diretamente com você.</p></div><div class="form-actions"><button class="button button-outline" type="button" data-back="1">Voltar</button><button class="button button-dark" type="button" data-next="3">Continuar <span><i data-lucide="arrow-right" aria-hidden="true"></i></span></button></div></div>
+    <div class="form-step" data-step="3"><div class="section-kicker">ETAPA 03</div><h2>Finalize sua<br><em>solicitação.</em></h2><p>Por enquanto, o site prepara uma mensagem com seus dados para você enviar à equipe pelo WhatsApp. O comprovante só deve ser enviado depois que a agência confirmar o pagamento e o recebedor.</p><div class="notice">O formulário ainda não envia dados para um servidor nem armazena comprovantes. Essa integração será configurada na próxima etapa do projeto.</div><div class="form-actions"><button class="button button-outline" type="button" data-back="2">Voltar</button><button class="button button-dark" type="button" id="send-request">Enviar solicitação pelo WhatsApp <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div><p class="form-feedback" id="form-feedback" role="status"></p></div>
+  </form>
+</section></main>
+<footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a href="../index.html"><img class="footer-logo" src="../assets/logo/logo-borali-footer-crop.png" width="440" height="335" alt="Bora Li Viagens"></a>
+        <p>Novos destinos. Novas histórias.</p>
+      </div>
+      <nav class="footer-col" aria-label="Navegação do rodapé">
+        <h2>Navegue</h2>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#sobre">Quem somos</a></li>
+          <li><a href="../index.html#como-funciona">Como funciona</a></li>
+          <li><a href="contratacao.html">Planejar viagem</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Destinos">
+        <h2>Destinos</h2>
+        <ul>
+          <li><a href="pacote.html?id=lencois">Lençóis Maranhenses</a></li>
+          <li><a href="pacote.html?id=praias">Sol &amp; Mar</a></li>
+          <li><a href="pacote.html?id=natureza">Natureza &amp; Aventura</a></li>
+          <li><a href="destinos.html">Ver todos</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Redes sociais</h2>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/boraliviagens.slz/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span>@boraliviagens.slz</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="container footer-legal" aria-label="Informações legais"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Política de Cookies</a><a href="contato.html">Contato</a></nav>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Bora Li Viagens.</span><span>Informações sujeitas à confirmação da agência.</span></div>
+  </footer>
+<button class="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+</body></html>

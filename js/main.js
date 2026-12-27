@@ -1,0 +1,103 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const renderIcons = () => {
+    if (window.lucide) window.lucide.createIcons({ attrs: { "stroke-width": 1.7 } });
+  };
+  renderIcons();
+
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+  const setMenu = open => {
+    if (!toggle || !nav) return;
+    nav.classList.toggle("open", open);
+    document.documentElement.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.innerHTML = `<i data-lucide="${open ? "x" : "menu"}" aria-hidden="true"></i>`;
+    renderIcons();
+  };
+  toggle?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav?.classList.contains("open")) { setMenu(false); toggle.focus(); }
+  });
+  // Fecha o menu se a tela passar para o tamanho de computador
+  window.matchMedia("(min-width: 851px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    const updateBackToTopVisibility = () => {
+      backToTop.classList.toggle("is-visible", window.scrollY > 400);
+    };
+    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    updateBackToTopVisibility();
+  }
+
+  const packages = window.BORA_PACKAGES || [];
+  const list = document.getElementById("all-destinations");
+  if (list) list.innerHTML = packages.map(item => `
+    <article class="package-card">
+      <img src="${item.image}" alt="${item.name}" loading="lazy">
+      <div class="package-card-body"><small>${item.category}</small><h3>${item.name}</h3>
+      <p>${item.description}</p><p><strong>${item.price}</strong></p>
+      <a class="arrow-link" href="pacote.html?id=${encodeURIComponent(item.id)}">Ver experiência <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </article>`).join("");
+  renderIcons();
+
+  const detail = document.getElementById("package-detail");
+  if (detail) {
+    const id = new URLSearchParams(location.search).get("id") || "lencois";
+    const item = packages.find(p => p.id === id) || packages[0];
+    document.title = `${item.name} | Bora Li Viagens`;
+    detail.innerHTML = `
+      <section class="detail-hero"><img src="${item.image}" alt="${item.name}"><div class="detail-hero-copy"><div class="section-kicker light">${item.category}</div><h1>${item.name}</h1><span>${item.duration}</span></div></section>
+      <section class="section-space container detail-content"><div><div class="section-kicker">SOBRE A EXPERIÊNCIA</div><h2>Descubra novos lugares<br><em>e novas histórias.</em></h2><p>${item.description}</p><h2>O que está previsto</h2><ul>${item.includes.map(x=>`<li>${x}</li>`).join("")}</ul><h2>Roteiro</h2><ul>${item.itinerary.map(x=>`<li>${x}</li>`).join("")}</ul><p><strong>Não incluso:</strong> ${item.notIncludes.join(", ")}</p><p class="placeholder-note">Conteúdo ilustrativo. Todos os detalhes devem ser confirmados pela Bora Li antes da divulgação e contratação.</p></div>
+      <aside class="detail-aside"><div class="section-kicker">INVESTIMENTO</div><strong>${item.price}</strong><p>Duração: ${item.duration}</p><p>Consulte a equipe para confirmar datas, disponibilidade, serviços inclusos e condições.</p><a class="button button-dark" href="contratacao.html?pacote=${encodeURIComponent(item.id)}">Tenho interesse <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></aside></section>`;
+    renderIcons();
+  }
+});
+
+/* Carrossel da seção Inspiração */
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.querySelector(".carousel");
+  if (!track) return;
+  const buttons = [...document.querySelectorAll(".carousel-btn")];
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    buttons[0].disabled = track.scrollLeft <= 4;
+    buttons[1].disabled = track.scrollLeft >= max - 4;
+  };
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const step = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.scrollBy({ left: step * Number(button.dataset.dir), behavior: "smooth" });
+  }));
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});
+
+/* Zoom dos três passos conforme a rolagem (celular e tablet) */
+document.addEventListener("DOMContentLoaded", () => {
+  const steps = [...document.querySelectorAll(".steps-grid article")];
+  if (!steps.length) return;
+  const active = window.matchMedia("(max-width: 850px) and (prefers-reduced-motion: no-preference)");
+  let waiting = false;
+  const paint = () => {
+    waiting = false;
+    steps.forEach(step => {
+      if (!active.matches) { step.style.transform = step.style.opacity = ""; return; }
+      // offsetTop não muda com o scale, então a animação não treme
+      const top = step.parentElement.getBoundingClientRect().top + step.offsetTop - step.parentElement.offsetTop;
+      const distance = Math.abs(top + step.offsetHeight / 2 - window.innerHeight / 2);
+      const near = Math.max(0, 1 - distance / (window.innerHeight * 0.5));
+      step.style.transform = `scale(${0.82 + 0.18 * near})`;
+      step.style.opacity = 0.35 + 0.65 * near;
+    });
+  };
+  const request = () => { if (!waiting) { waiting = true; requestAnimationFrame(paint); } };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  paint();
+});
