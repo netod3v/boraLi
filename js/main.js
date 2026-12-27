@@ -109,3 +109,85 @@ document.addEventListener("DOMContentLoaded", () => {
     if (fromSite && history.length > 1) { event.preventDefault(); history.back(); }
   });
 });
+
+/* Tamanho do texto (celular e tablet) */
+document.addEventListener("DOMContentLoaded", () => {
+  const tool = document.createElement("div");
+  tool.className = "font-tool";
+  tool.setAttribute("role", "group");
+  tool.setAttribute("aria-label", "Tamanho do texto");
+  tool.innerHTML = `<button type="button" data-step="0.1" aria-label="Aumentar texto">A+</button>
+    <output aria-live="polite">100%</output>
+    <button type="button" data-step="-0.1" aria-label="Diminuir texto">A−</button>`;
+  document.body.appendChild(tool);
+  const mobile = window.matchMedia("(max-width: 850px)");
+  const limit = value => Math.round(Math.min(1.3, Math.max(1, value)) * 10) / 10;
+  let scale = 1;
+  try { scale = limit(Number(localStorage.getItem("boraFont")) || 1); } catch {}
+
+  // O site usa tamanhos em px, então cada texto é ampliado a partir do tamanho original
+  const apply = () => {
+    const items = [...document.body.querySelectorAll("*")].filter(el => !el.closest("svg, script, .font-tool"));
+    // desliga as animações durante a medição, senão o tamanho acumula a cada troca
+    document.documentElement.classList.add("font-measuring");
+    const done = () => { void document.body.offsetHeight; document.documentElement.classList.remove("font-measuring"); };
+    items.forEach(el => el.style.removeProperty("font-size"));
+    tool.querySelector("output").textContent = `${Math.round(scale * 100)}%`;
+    tool.querySelector('[data-step="0.1"]').disabled = scale >= 1.3;
+    tool.querySelector('[data-step="-0.1"]').disabled = scale <= 1;
+    if (scale === 1 || !mobile.matches) { done(); return; }
+    const sizes = items.map(el => parseFloat(getComputedStyle(el).fontSize));
+    items.forEach((el, i) => {
+      // títulos já são grandes: crescem menos para não quebrar a tela
+      const factor = sizes[i] >= 30 ? 1 + (scale - 1) * 0.3 : scale;
+      el.style.fontSize = `${sizes[i] * factor}px`;
+    });
+    done();
+  };
+  tool.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+    scale = limit(scale + Number(button.dataset.step));
+    try { localStorage.setItem("boraFont", scale); } catch {}
+    apply();
+  }));
+  let width = window.innerWidth, timer;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(apply, 150);
+  });
+  apply();
+});
+
+/* Modo escuro */
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const root = document.documentElement;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+  header.insertBefore(button, header.querySelector(".menu-toggle"));
+  const logo = header.querySelector(".brand img");
+  const lightLogo = logo?.getAttribute("src");
+
+  const paint = () => {
+    const dark = root.dataset.theme === "dark";
+    button.innerHTML = `<i data-lucide="${dark ? "sun" : "moon"}" aria-hidden="true"></i>`;
+    button.setAttribute("aria-label", dark ? "Mudar para modo claro" : "Mudar para modo escuro");
+    // no escuro usa a logo com letras brancas
+    if (logo) logo.src = dark ? lightLogo.replace("logo-borali-header", "logo-borali-footer") : lightLogo;
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.7 } });
+  };
+
+  button.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    const change = () => { root.dataset.theme = next; paint(); };
+    try { localStorage.setItem("boraTheme", next); } catch {}
+    if (document.startViewTransition) { document.startViewTransition(change); return; }
+    root.classList.add("theme-fading");
+    change();
+    setTimeout(() => root.classList.remove("theme-fading"), 650);
+  });
+  paint();
+});
